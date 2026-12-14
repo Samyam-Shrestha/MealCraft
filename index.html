@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MealCraft — Virtual Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="nav wrap"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">✿</span> Meal<span>Craft</span></a><a class="nav-link" href="#kitchen">◈ &nbsp; Virtual Kitchen</a><button id="help" class="outline">ⓘ &nbsp; How it works</button></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow"><span></span> THE VIRTUAL KITCHEN</p><h1>Build your own <em>meal.</em></h1><p>Experiment with ingredients, try different cooking methods, and see how your creation might taste before you cook.</p><a class="primary" href="#kitchen">Start cooking <span aria-hidden="true">↘</span></a></div>
+</section>
+<div class="workspace" id="kitchen">
+<section class="panel pantry" aria-labelledby="pantry-title">
+<div class="section-head"><div class="section-icon">♧</div><div><h2 id="pantry-title">Ingredient pantry</h2><p>Pick ingredients to build your plate.</p></div></div>
+<input id="search" type="search" placeholder="Search ingredients…" aria-label="Search ingredients">
+<div id="filters" class="filters" aria-label="Ingredient categories"></div>
+<div class="catalog-heading"><strong id="catalog-title">All ingredients</strong><span id="count"></span></div>
+<div id="catalog" class="catalog"></div>
+</section>
+<section class="panel plate" aria-labelledby="plate-title">
+<div class="section-head"><div class="section-icon">♨</div><div><h2 id="plate-title">Your meal</h2><p>Set portions and cooking methods.</p></div><button class="text-button" id="clear">Clear all</button></div>
+<div id="meal"></div>
+<button id="taste" class="primary taste">✦ &nbsp; Predict taste</button>
+<div id="feedback" role="status"></div>
+<section id="nutrition" aria-label="Nutrition facts"></section>
+</section>
+</div>
+<footer><a class="brand" href="#">Meal<span>Craft</span></a><span>Virtual kitchen · Taste and nutrition estimates</span></footer>
+</main>
+<dialog id="dialog"><button id="close" class="outline">Close</button><div id="dialog-content"></div></dialog>
+</body>
+</html>
