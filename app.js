@@ -67,10 +67,10 @@ function drawCatalog() {
   byId('catalog').innerHTML = list.map(food => {
     const [kcal, protein, carbs, fat] = food.values;
     return `<article class="ingredient" style="--tile:${categories[food.category]}">
-      <button class="ingredient-info" data-info="${food.id}" aria-label="Nutrition facts for ${food.name}">
+      <button class="ingredient-info" data-add="${food.id}" aria-label="Add ${food.name}">
         <span class="food-art" aria-hidden="true">${food.icon}</span>
         <span class="food-copy"><strong>${food.name}</strong><small>${kcal} kcal per 100 g<br>${protein} g P · ${carbs} g C · ${fat} g F</small></span>
-      </button><button class="add" data-add="${food.id}" aria-label="Add ${food.name}">+</button></article>`;
+      </button><button class="add" data-add="${food.id}" aria-label="Add ${food.name}">+</button><button class="food-facts" data-info="${food.id}" aria-label="Nutrition facts for ${food.name}">ⓘ Nutrition</button></article>`;
   }).join('') || '<div class="empty">No ingredients match your search.</div>';
 }
 
@@ -169,6 +169,7 @@ function drawTaste() {
 }
 
 function updateMeal(redraw = true) {
+  drawBowl();
   try { localStorage.setItem('mealcraft-meal', JSON.stringify(meal)); } catch {}
   if (redraw) drawMeal();
   drawNutrition();
@@ -196,9 +197,11 @@ byId('catalog').addEventListener('click', event => {
     const food = foods[add.dataset.add];
     const method = food.form.startsWith('hard-boiled') ? 'As listed' : defaultMethods[food.category] || 'As listed';
     const existing = meal.find(row => row.id === food.id && row.method === method);
+    if (existing && existing.grams === maxPortion) return;
     if (existing) existing.grams = Math.min(maxPortion, existing.grams + food.portion);
     else meal.push({id: food.id, grams: food.portion, method});
     updateMeal();
+    animateIngredient(food);
   }
   if (info) {
     const food = foods[info.dataset.info];
@@ -231,7 +234,7 @@ byId('taste').addEventListener('click', () => {
   drawTaste();
 });
 byId('help').addEventListener('click', () => openDialog(
-  '<h2>How it works</h2><ol><li>Add ingredients using the + buttons. Select an ingredient name for its nutrition facts.</li><li>Set each portion in grams and choose a cooking method.</li><li>Select Predict taste for a score, flavor profile, and suggestion. Nutrition totals update as you edit the meal.</li></ol>'
+  '<h2>How it works</h2><ol><li>Add ingredients using the + buttons. Select Nutrition on an ingredient for its nutrition facts.</li><li>Set each portion in grams and choose a cooking method.</li><li>Select Predict taste for a score, flavor profile, and suggestion. Nutrition totals update as you edit the meal.</li></ol>'
 ));
 byId('close').addEventListener('click', () => byId('dialog').close());
 
@@ -239,3 +242,62 @@ drawFilters();
 drawCatalog();
 drawMeal();
 drawNutrition();
+
+
+function bowlPosition(index) {
+  const positions = [[32,70,-18],[50,66,13],[68,71,18],[40,86,-8],[59,87,-22],[24,83,10],[76,83,-11],[49,47,-12],[62,50,20],[35,47,15]];
+  const [x,y,turn] = positions[index % positions.length];
+  return {x: x + '%', y: y + 'px', turn: turn + 'deg'};
+}
+
+function placeBowlFood(element, index) {
+  const position = bowlPosition(index);
+  element.style.setProperty('--x', position.x);
+  element.style.setProperty('--y', position.y);
+  element.style.setProperty('--turn', position.turn);
+}
+
+function drawBowl() {
+  const contents = byId('bowl-contents');
+  contents.replaceChildren();
+  meal.slice(-10).forEach((row,index) => {
+    const icon = document.createElement('span');
+    icon.className = 'bowl-food';
+    icon.textContent = foods[row.id].icon;
+    placeBowlFood(icon,index);
+    contents.append(icon);
+  });
+  byId('bowl-count').textContent = meal.length + (meal.length === 1 ? ' ingredient' : ' ingredients');
+  byId('bowl-caption').textContent = meal.length ? meal.reduce((sum,row) => sum + row.grams,0) + ' g in your bowl' : 'Add ingredients to fill your bowl.';
+}
+
+let bowlPopupTimer;
+function animateIngredient(food) {
+  const drop = document.createElement('span');
+  drop.className = 'bowl-drop';
+  drop.textContent = food.icon;
+  const visibleRows = meal.slice(-10);
+  const index = visibleRows.findIndex(row => row.id === food.id);
+  placeBowlFood(drop, index < 0 ? 0 : index);
+  const bowl = byId('bowl-contents');
+  const resting = bowl.children[index];
+  if (resting) resting.style.visibility = 'hidden';
+  const studio = bowl.closest('.bowl-studio');
+  studio.classList.add('dropping');
+  clearTimeout(bowlPopupTimer);
+  byId('bowl-animation').append(drop);
+  setTimeout(() => {
+    drop.remove();
+    if (resting) resting.style.visibility = '';
+  }, 660);
+  bowlPopupTimer = setTimeout(() => studio.classList.remove('dropping'), 1250);
+}
+
+drawFilters();
+drawCatalog();
+drawMeal();
+drawNutrition();
+drawBowl();
+
+
+

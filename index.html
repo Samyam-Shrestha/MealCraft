@@ -8,9 +8,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<script src="community.js" defer></script>
 </head>
 <body>
-<header><div class="nav wrap"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">✿</span> Meal<span>Craft</span></a><a class="nav-link" href="#kitchen">◈ &nbsp; Virtual Kitchen</a><button id="help" class="outline">ⓘ &nbsp; How it works</button></div></header>
+<header><div class="nav wrap"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true">✿</span> Meal<span>Craft</span></a><nav class="nav-tabs" aria-label="Main navigation"><a class="nav-link" href="#kitchen">◈ &nbsp; Kitchen</a><a class="nav-link community-link" href="#community">Community</a></nav><button id="help" class="outline">ⓘ &nbsp; How it works</button></div></header>
 <main class="wrap">
 <section class="hero">
 <div class="hero-copy"><p class="eyebrow"><span></span> THE VIRTUAL KITCHEN</p><h1>Build your own <em>meal.</em></h1><p>Experiment with ingredients, try different cooking methods, and see how your creation might taste before you cook.</p><a class="primary" href="#kitchen">Start cooking <span aria-hidden="true">↘</span></a></div>
@@ -25,14 +26,19 @@
 </section>
 <section class="panel plate" aria-labelledby="plate-title">
 <div class="section-head"><div class="section-icon">♨</div><div><h2 id="plate-title">Your meal</h2><p>Set portions and cooking methods.</p></div><button class="text-button" id="clear">Clear all</button></div>
-<div id="meal"></div>
+<div class="bowl-studio"><div class="bowl-top"><span>Mixing bowl</span><span id="bowl-count" aria-live="polite">0 ingredients</span></div><div class="bowl-scene" aria-hidden="true"><div class="bowl-shadow"></div><div class="bowl-back"></div><div id="bowl-contents"></div><div class="bowl-front"></div><div class="bowl-rim"></div><div id="bowl-animation"></div></div><p id="bowl-caption">Add ingredients to fill your bowl.</p></div><div id="meal"></div>
 <button id="taste" class="primary taste">✦ &nbsp; Predict taste</button>
 <div id="feedback" role="status"></div>
 <section id="nutrition" aria-label="Nutrition facts"></section>
 </section>
 </div>
+<section class="community panel" id="community" aria-labelledby="community-title">
+<div class="community-intro"><div><p class="community-kicker">MEALCRAFT COMMUNITY</p><h2 id="community-title">Good food, shared.</h2><p>Meet fellow home cooks, exchange recipes, and find ideas for your next meal.</p></div><span id="connection-status" aria-live="polite">Connecting…</span></div>
+<div class="community-layout"><aside class="community-sidebar"><div class="community-profile"><label for="display-name">Your display name</label><input id="display-name" maxlength="32" placeholder="e.g. SunnyCook" autocomplete="nickname"><small>Appears alongside your posts and messages.</small></div><nav aria-label="Community sections" id="community-tabs"><button type="button" data-room="recipes" aria-pressed="true">🍲 Recipes</button><button type="button" data-room="recommendations" aria-pressed="false">💡 Meal recommendations</button><button type="button" data-room="chat" aria-pressed="false">💬 Community chat</button></nav></aside>
+<div class="community-main"><div class="community-heading"><h3 id="community-room-title">Shared recipes</h3><p id="community-room-desc"></p></div><div id="community-feed" class="community-feed" tabindex="0" aria-label="Community messages"></div><form id="community-form"><label id="post-title-label" for="post-title">Recipe name<input id="post-title" maxlength="100" placeholder="Give your post a title"></label><label for="post-body" id="post-body-label"><span id="post-body-text">Recipe instructions</span><textarea id="post-body" maxlength="1500" rows="3" placeholder="Share your ingredients or cooking tips…" required></textarea></label><label id="attach-label"><input type="checkbox" id="attach-meal"> Attach my current meal</label><div class="composer-footer"><span id="community-error" role="status"></span><button class="primary" id="post-submit" type="submit">Share recipe</button></div></form></div></div></section>
 <footer><a class="brand" href="#">Meal<span>Craft</span></a><span>Virtual kitchen · Taste and nutrition estimates</span></footer>
 </main>
 <dialog id="dialog"><button id="close" class="outline">Close</button><div id="dialog-content"></div></dialog>
 </body>
 </html>
+
